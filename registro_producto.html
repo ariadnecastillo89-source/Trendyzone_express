@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Vendedor - Trendy Zone</title>
+  <script>
+    tailwind = { config: { theme: { extend: { colors: { navy: '#071326', neon: '#EA580C' } } } } };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { background: #F8FAFC; color: #071326; font-family: system-ui, -apple-system, sans-serif; margin: 0; }
+    #mainNav { background: #FFFFFF; border-bottom: 3px solid #EA580C; position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+    .nav-link { color: #64748B; font-size: 0.875rem; font-weight: 500; text-decoration: none; transition: color 0.2s; }
+    .nav-link:hover { color: #EA580C; }
+    .btn-neon { background: linear-gradient(135deg, #FB923C 0%, #EA580C 55%, #C2410C 100%); color: white; border: none; cursor: pointer; font-weight: 700; border-radius: 10px; transition: all 0.2s; box-shadow: 0 0 10px rgba(234,88,12,0.3); padding: 10px 20px; font-size: 1rem; }
+    .btn-neon:hover { background: linear-gradient(135deg, #FB923C 0%, #EA580C 55%, #C2410C 100%); box-shadow: 0 0 20px rgba(234,88,12,0.5); }
+    .card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+    .input-field { background: #F8FAFC; border: 1px solid #E2E8F0; color: #071326; border-radius: 10px; padding: 11px 14px; width: 100%; font-size: 0.95rem; outline: none; transition: border-color 0.2s; box-sizing: border-box; }
+    .input-field:focus { border-color: #EA580C; box-shadow: 0 0 0 3px rgba(234,88,12,0.1); }
+    .input-field::placeholder { color: #94A3B8; }
+    select.input-field option { background: #F8FAFC; color: #071326; }
+    .form-label { display: block; color: #64748B; font-size: 0.82rem; font-weight: 600; margin-bottom: 5px; }
+    .form-group { margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header id="mainNav">
+  <div style="max-width:1280px;margin:0 auto;padding:0 1rem;display:flex;align-items:center;justify-content:space-between;height:66px">
+    <a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none">
+      <img src="Imagenes/logo.png" alt="Trendy Zone" style="height:42px;width:auto;object-fit:contain" onerror="this.src='Imagenes/logo.png'">
+      <span style="color:#071326;font-weight:800;font-size:1.1rem">Trendy Zone</span>
+    </a>
+    <nav style="display:flex;align-items:center;gap:1.5rem" id="desktopNav">
+      <a href="index.html" class="nav-link">Inicio</a>
+      <a href="compra.html" class="nav-link">Finalizar Compra</a>
+      <a href="anulacion.html" class="nav-link">Cancelar Pedido</a>
+      <a href="registro_producto.html" class="nav-link" style="color:#EA580C;font-weight:700">Portal Vendedor</a>
+      <button onclick="openWorkModal()" style="background:transparent;border:2px solid #EA580C;color:#EA580C;padding:7px 14px;border-radius:10px;font-size:0.8rem;font-weight:700;cursor:pointer;transition:all 0.2s" onmouseover="this.style.background='linear-gradient(135deg, #FB923C 0%, #EA580C 55%, #C2410C 100%)';this.style.color='#fff'" onmouseout="this.style.background='transparent';this.style.color='#EA580C'">Trabaja con Nosotros</button>
+      <button onclick="toggleMiniCart()" style="position:relative;background:transparent;border:none;cursor:pointer;color:#071326;padding:6px;display:flex;align-items:center">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span id="navCartCount" style="display:none;position:absolute;top:-4px;right:-4px;background:#EA580C;color:white;font-size:0.65rem;font-weight:700;border-radius:999px;width:18px;height:18px;align-items:center;justify-content:center">0</span>
+      </button>
+    </nav>
+    <button onclick="toggleMobileMenu()" style="display:none;background:transparent;border:none;color:#071326;font-size:1.5rem;cursor:pointer" id="hamburger">☰</button>
+  </div>
+  <div id="mobileMenu" style="display:none;background:#FFFFFF;padding:1rem;border-top:1px solid #E2E8F0">
+    <a href="index.html" style="display:block;color:#64748B;padding:9px 0;text-decoration:none;font-size:0.9rem;border-bottom:1px solid #F1F5F9">Inicio</a>
+    <a href="compra.html" style="display:block;color:#64748B;padding:9px 0;text-decoration:none;font-size:0.9rem;border-bottom:1px solid #F1F5F9">Finalizar Compra</a>
+    <a href="anulacion.html" style="display:block;color:#64748B;padding:9px 0;text-decoration:none;font-size:0.9rem;border-bottom:1px solid #F1F5F9">Cancelar Pedido</a>
+    <a href="registro_producto.html" style="display:block;color:#EA580C;padding:9px 0;text-decoration:none;font-size:0.9rem;font-weight:700;border-bottom:1px solid #F1F5F9">Portal Vendedor</a>
+    <button onclick="openWorkModal()" style="margin-top:10px;width:100%;background:linear-gradient(135deg, #FB923C 0%, #EA580C 55%, #C2410C 100%);border:none;color:white;padding:10px;border-radius:8px;font-weight:600;cursor:pointer">Trabaja con Nosotros</button>
+  </div>
+  <div id="miniCart" style="display:none;position:absolute;right:1rem;top:72px;width:340px;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;padding:1.25rem;box-shadow:0 12px 40px rgba(0,0,0,0.12);z-index:100">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid #EA580C">
+      <h3 style="color:#071326;font-weight:800;margin:0;font-size:1rem">🛒 Mi Carrito</h3>
+      <button onclick="toggleMiniCart()" style="background:transparent;border:none;color:#94A3B8;cursor:pointer;font-size:1.3rem">✕</button>
+    </div>
+    <div id="miniCartItems" style="max-height:280px;overflow-y:auto"></div>
+    <a href="compra.html" style="display:block;margin-top:12px;background:linear-gradient(135deg, #FB923C 0%, #EA580C 55%, #C2410C 100%);color:white;text-align:center;padding:11px;border-radius:10px;font-weight:700;text-decoration:none">Finalizar Compra →</a>
+  </div>
+</header>
+
+<!-- Work Modal -->
+<div id="workModal" style="display:none;position:fixed;inset:0;background:rgba(7,19,38,0.7);z-index:200;align-items:center;justify-content:center;backdrop-filter:blur(4px)">
+  <div style="background:#FFFFFF;border:2px solid #EA580C;border-radius:20px;padding:2rem;max-width:420px;width:90%;position:relative;box-shadow:0 20px 60px rgba(234,88,12,0.2)">
+    <button onclick="closeWorkModal()" style="position:absolute;top:14px;right:14px;background:#F1F5F9;border:none;color:#64748B;font-size:1.1rem;cursor:pointer;width:32px;height:32px;border-radius:8px">✕</button>
+    <div style="text-align:center;margin-bottom:1.5rem">
+      <span style="font-size:3rem">🤝</span>
+      <h2 style="color:#071326;font-size:1.3rem;font-weight:800;margin:0.5rem 0">Sé Proveedor Trendy Zone</h2>
+      <p style="color:#64748B;font-size:0.9rem;margin:0">¿Tienes productos en tendencia? Únete a nuestra red de proveedores.</p>
+    </div>
+    <div style="background:#F8FAFC;border-radius:10px;padding:1rem;margin-bottom:1.5rem;border:1px solid #E2E8F0">
+      <p style="color:#071326;font-size:0.85rem;margin:0;line-height:1.8">✅ Sin cuota · ✅ Gestión de inventario · ✅ Pagos rápidos · ✅ Soporte 24/7</p>
+    </div>
+    <a href="https://wa.me/573008146320?text=Hola%2C%20quiero%20ser%20proveedor%20de%20Trendy%20Zone" target="_blank" style="display:block;background:#25D366;color:white;text-align:center;padding:13px;border-radius:10px;font-weight:700;text-decoration:none">💬 Contactar por WhatsApp</a>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main style="max-width:960px;margin:0 auto;padding:2rem 1rem 4rem">
+
+  <!-- 1. LOGIN PANEL -->
+  <div id="loginPanel" style="display:flex;justify-content:center;align-items:flex-start;padding-top:2rem">
+    <div style="max-width:420px;width:100%;background:#FFFFFF;border:2px solid rgba(234,88,12,0.25);border-radius:20px;padding:2.5rem;box-shadow:0 8px 32px rgba(234,88,12,0.1)">
+      <div style="text-align:center;margin-bottom:2rem">
+        <div style="width:72px;height:72px;background:linear-gradient(135deg, #FB923C 0%, #EA580C 55%, #C2410C 100%);border-radius:20px;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;box-shadow:0 8px 20px rgba(234,88,12,0.3)">
+          <span style="font-size:2rem">🔐</span>
+        </div>
+        <h2 style="color:#071326;font-size:1.4rem;font-weight:800;margin:0 0 0.4rem 0">Portal Vendedor</h2>
+        <p style="color:#64748B;font-size:0.875rem;margin:0">Accede a tu panel para registrar productos</p>
+      </div>
+
+      <form id="loginForm" onsubmit="iniciarSesion(event); return false;">
+        <div class="form-group">
+          <label class="form-label" for="vendedor-email">Correo Electrónico *</label>
+          <input type="email" id="vendedor-email" class="input-field" placeholder="contacto.trendyzonedigital@gmail.com" required autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="vendedor-password">Contraseña *</label>
+          <input type="password" id="vendedor-password" class="input-field" placeholder="••••••••" required autocomplete="current-password">
+        </div>
+        <p id="login-error" style="display:none;color:#DC2626;font-size:0.85rem;margin:0.5rem 0 0;background:#FEF2F2;padding:8px 12px;border-radius:8px;border:1px solid #FECACA"></p>
+        <button id="btnLogin" type="submit" class="btn-neon" style="width:100%;padding:13px;margin-top:1.25rem">Iniciar Sesión</button>
+      </form>
+
+      <p style="color:#94A3B8;font-size:0.78rem;text-align:center;margin-top:1.25rem;margin-bottom:0">
+        ¿No tienes cuenta de proveedor?
+        <a href="https://wa.me/573008146320?text=Quiero%20ser%20vendedor%20en%20Trendy%20Zone" target="_blank" style="color:#EA580C;text-decoration:none;font-weight:600">Contáctanos por WhatsApp</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- 2. DASHBOARD PANEL (Formulario de Registro de Producto) -->
+  <div id="dashboardPanel" style="display:none">
+    <!-- Welcome Header -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;flex-wrap:wrap;gap:1rem;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;padding:1.25rem 1.5rem;box-shadow:0 2px 12px rgba(0,0,0,0.06)">
+      <div>
+        <h1 style="color:#071326;font-weight:900;font-size:1.5rem;margin:0">📦 Panel del Vendedor</h1>
+        <p style="color:#64748B;margin:0.25rem 0 0;font-size:0.9rem">Bienvenido(a), <span id="vendedor-nombre" style="color:#EA580C;font-weight:700">Vendedor</span></p>
+      </div>
+      <button id="btnLogout" onclick="cerrarSesion()" style="background:transparent;border:2px solid #DC2626;color:#DC2626;padding:8px 18px;border-radius:10px;cursor:pointer;font-size:0.85rem;font-weight:700;transition:all 0.2s" onmouseover="this.style.background='#DC2626';this.style.color='white'" onmouseout="this.style.background='transparent';this.style.color='#DC2626'">🚪 Cerrar Sesión</button>
+    </div>
+
+    <!-- Product Form Card -->
+    <div class="card" style="padding:2rem">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;border-bottom:2px solid #F1F5F9;padding-bottom:12px">
+        <div>
+          <h2 style="color:#071326;font-weight:800;font-size:1.25rem;margin:0">✨ Registrar Nuevo Producto</h2>
+          <p style="color:#64748B;font-size:0.85rem;margin:4px 0 0">Los productos se publican de inmediato en el catálogo de Trendy Zone</p>
+        </div>
+        <span style="background:#FFF7ED;color:#EA580C;font-size:0.75rem;font-weight:700;padding:4px 10px;border-radius:8px;border:1px solid #FFEDD5">Publicación Inmediata</span>
+      </div>
+
+      <!-- Status Container -->
+      <div id="status-container" style="display:none;margin-bottom:1.25rem">
+        <div id="alert-success" style="display:none;background:#F0FDF4;border:1px solid #86EFAC;color:#166534;border-radius:10px;padding:1rem">
+          <p style="margin:0;font-size:0.9rem;font-weight:600"></p>
+        </div>
+        <div id="alert-error" style="display:none;background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;border-radius:10px;padding:1rem">
+          <p style="margin:0;font-size:0.9rem;font-weight:600"></p>
+        </div>
+      </div>
+
+      <form id="product-form" onsubmit="registrarProducto(event); return false;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem">
+          
+          <!-- Nombre del producto -->
+          <div class="form-group" style="grid-column:1/-1">
+            <label class="form-label" for="product-name">Nombre del Producto *</label>
+            <input type="text" id="product-name" class="input-field" placeholder="Ej: Camiseta Oversize Blanca Unisex" required>
+          </div>
+
+          <!-- Descripción -->
+          <div class="form-group" style="grid-column:1/-1">
+            <label class="form-label" for="product-desc">Descripción detallada</label>
+            <textarea id="product-desc" class="input-field" rows="3" placeholder="Describe materiales, detalles de corte, calidad de tela, diseño..." style="resize:vertical"></textarea>
+          </div>
+
+          <!-- Precio -->
+          <div class="form-group">
+            <label class="form-label" for="product-price">Precio en COP ($) *</label>
+            <input type="number" id="product-price" class="input-field" placeholder="38000" min="1" step="100" required>
+          </div>
+
+          <!-- Stock -->
+          <div class="form-group">
+            <label class="form-label" for="product-stock">Stock Disponible (Unidades) *</label>
+            <input type="number" id="product-stock" class="input-field" placeholder="20" min="0" step="1" required>
+          </div>
+
+          <!-- Categoría -->
+          <div class="form-group">
+            <label class="form-label" for="product-categoria">Categoría *</label>
+            <select id="product-categoria" class="input-field" required>
+              <option value="">Selecciona categoría...</option>
+              <option value="Damas">Damas</option>
+              <option value="Caballeros">Caballeros</option>
+              <option value="Accesorios">Accesorios</option>
+              <option value="Tech & Tendencias">Tech & Tendencias</option>
+            </select>
+          </div>
+
+          <!-- Género -->
+          <div class="form-group">
+            <label class="form-label" for="product-gender">Género *</label>
+            <select id="product-gender" class="input-field" required>
+              <option value="">Selecciona género...</option>
+              <option value="Femenino">Femenino</option>
+              <option value="Masculino">Masculino</option>
+              <option value="Unisex">Unisex</option>
+            </select>
+          </div>
+
+          <!-- Tallas -->
+          <div class="form-group" style="grid-column:1/-1">
+            <label class="form-label" for="product-tallas">Tallas disponibles</label>
+            <input type="text" id="product-tallas" class="input-field" placeholder="Ej: S, M, L, XL o Única">
+          </div>
+
+          <!-- Imagen del producto con selector rápido y vista previa -->
+          <div class="form-group" style="grid-column:1/-1">
+            <label class="form-label">Fotografía del Producto *</label>
+            
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px">
+              <div>
+                <label style="font-size:0.75rem;color:#64748B;font-weight:600;display:block;margin-bottom:4px">⚡ Selección rápida de Imagenes/:</label>
+                <select id="select-imagen-rapida" class="input-field" onchange="if(window.actualizarVistaPrevia) actualizarVistaPrevia(this.value)">
+                  <option value="">-- Selecciona de la galería local --</option>
+                  <option value="Imagenes/oversize_blanca.jpg">Camiseta Oversize Blanca</option>
+                  <option value="Imagenes/gorras_vino.jpg">Gorra Urbana Vino</option>
+                  <option value="Imagenes/gorras_negra.jpg">Gorra Casual Negra</option>
+                  <option value="Imagenes/gorras_verde.jpg">Gorra Urbana Verde</option>
+                  <option value="Imagenes/gafas_de_sol_mujer.jpg">Gafas de Sol Mujer</option>
+                  <option value="Imagenes/cinturon_de _mujer.jpg">Cinturón Dama</option>
+                  <option value="Imagenes/oversize_dama_azul.jpg">Camiseta Oversize Azul</option>
+                  <option value="Imagenes/oversize_dama_negra.jpg">Camiseta Oversize Dama Negra</option>
+                  <option value="Imagenes/polo_boy.jpg">Polo Juvenil</option>
+                  <option value="Imagenes/logo.png">Logo Trendy Zone</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size:0.75rem;color:#64748B;font-weight:600;display:block;margin-bottom:4px">✏️ O escribe ruta/URL personalizada:</label>
+                <input type="text" id="product-imagen" class="input-field" placeholder="Imagenes/oversize_blanca.jpg" value="Imagenes/oversize_blanca.jpg" oninput="if(window.actualizarVistaPrevia) actualizarVistaPrevia(this.value)">
+              </div>
+            </div>
+
+            <!-- Vista previa de la imagen -->
+            <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:12px;display:flex;align-items:center;gap:14px">
+              <img id="preview-imagen-img" src="Imagenes/oversize_blanca.jpg" alt="Vista previa" style="width:72px;height:72px;object-fit:contain;background:#FFFFFF;border-radius:8px;border:1px solid #CBD5E1;padding:4px" onerror="this.src='Imagenes/logo.png'">
+              <div>
+                <p style="margin:0;font-size:0.85rem;font-weight:700;color:#071326">Vista Previa de la Fotografía</p>
+                <p id="preview-imagen-texto" style="margin:4px 0 0;font-size:0.75rem;color:#64748B;font-family:monospace;word-break:break-all">Imagenes/oversize_blanca.jpg</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <button id="btnRegistrar" type="submit" class="btn-neon" style="width:100%;padding:14px;font-size:1rem;margin-top:1.25rem">
+          + Guardar Producto en Catálogo
+        </button>
+      </form>
+    </div>
+
+    <!-- Tips -->
+    <div style="background:#FFFBEB;border:1px solid #FCD34D;border-radius:12px;padding:1.25rem;margin-top:1.5rem">
+      <h3 style="color:#92400E;font-size:0.85rem;font-weight:700;margin:0 0 0.5rem;text-transform:uppercase;letter-spacing:0.05em">💡 Tips para aumentar tus ventas</h3>
+      <ul style="color:#78350F;font-size:0.82rem;margin:0;padding-left:1.25rem;line-height:1.9">
+        <li>Usa imágenes nítidas de la carpeta <code>Imagenes/</code> para que se visualicen correctamente en todos los navegadores.</li>
+        <li>Indica las tallas disponibles y el género para que los clientes encuentren tu producto en los filtros de la tienda.</li>
+        <li>Mantén el inventario actualizado para garantizar despachos inmediatos por WhatsApp.</li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/573008146320?text=Hola%20Trendy%20Zone" target="_blank" style="position:fixed;bottom:20px;right:20px;z-index:39;width:56px;height:56px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(37,211,102,0.4);text-decoration:none;transition:all 0.2s" title="WhatsApp" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- FOOTER -->
+<footer style="background:#F8FAFC;border-top:3px solid #EA580C;padding:2rem 1rem 1.25rem">
+  <div style="max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+    <p style="color:#64748B;font-size:0.85rem;margin:0">© 2024 Trendy Zone · Hecho con ❤️ en Colombia · @trendyzonetienda</p>
+    <div style="display:flex;gap:12px">
+      <a href="https://wa.me/573008146320" target="_blank" style="color:#25D366;text-decoration:none;font-size:1.3rem" title="WhatsApp">💬</a>
+      <a href="https://www.instagram.com/trendyzonetienda/" target="_blank" style="color:#E1306C;text-decoration:none;font-size:1.3rem" title="Instagram">📸</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+function actualizarNavCarrito() {
+  const carrito = JSON.parse(localStorage.getItem('trendy_carrito') || '[]');
+  const count = carrito.reduce((s,i) => s + (i.cantidad||1), 0);
+  const badge = document.getElementById('navCartCount');
+  if (badge) { badge.textContent = count; badge.style.display = count > 0 ? 'flex' : 'none'; }
+}
+function toggleMobileMenu() {
+  const m = document.getElementById('mobileMenu');
+  m.style.display = m.style.display === 'none' ? 'block' : 'none';
+}
+function openWorkModal() { document.getElementById('workModal').style.display = 'flex'; }
+function closeWorkModal() { document.getElementById('workModal').style.display = 'none'; }
+function toggleMiniCart() {
+  const c = document.getElementById('miniCart');
+  c.style.display = c.style.display === 'none' ? 'block' : 'none';
+  if (c.style.display !== 'none') renderMiniCart();
+}
+function renderMiniCart() {
+  const carrito = JSON.parse(localStorage.getItem('trendy_carrito') || '[]');
+  const container = document.getElementById('miniCartItems');
+  if (!container) return;
+  if (carrito.length === 0) { container.innerHTML = '<p style="color:#94A3B8;text-align:center;padding:1rem;font-size:0.85rem">🛒 Tu carrito está vacío</p>'; return; }
+  const grouped = {};
+  carrito.forEach(i => { if (!grouped[i.id]) grouped[i.id] = {...i, qty:0}; grouped[i.id].qty += (i.cantidad||1); });
+  container.innerHTML = Object.values(grouped).map(i => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #F1F5F9"><div><p style="color:#071326;font-size:0.82rem;font-weight:600;margin:0">${i.nombre}</p><p style="color:#94A3B8;font-size:0.75rem;margin:0">x${i.qty}</p></div><span style="color:#EA580C;font-weight:700;font-size:0.85rem">$${(Number(i.precio)*i.qty).toLocaleString()}</span></div>`).join('');
+  actualizarNavCarrito();
+}
+function handleResponsiveNav() {
+  const h = document.getElementById('hamburger'); const d = document.getElementById('desktopNav');
+  if (window.innerWidth < 900) { if(h) h.style.display='block'; if(d) d.style.display='none'; }
+  else { if(h) h.style.display='none'; if(d) d.style.display='flex'; const m=document.getElementById('mobileMenu'); if(m) m.style.display='none'; }
+}
+document.addEventListener('DOMContentLoaded', () => { actualizarNavCarrito(); handleResponsiveNav(); });
+window.addEventListener('resize', handleResponsiveNav);
+window.addEventListener('storage', actualizarNavCarrito);
+</script>
+<script type="module" src="js/registro_producto.js"></script>
+</body>
+</html>
